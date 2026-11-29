@@ -35,8 +35,16 @@ function renderMovies() {
     if (movie.poster_url) {
       const img = element('img'); img.alt = ''; img.loading = 'lazy';
       img.addEventListener('error', () => img.remove());
-      try { const url = new URL(movie.poster_url, location.href); if (['http:', 'https:'].includes(url.protocol)) { img.src = url.href; poster.append(img); } } catch (_) {}
-    }
+      try {
+  const imagePath = movie.poster_url.replace(/^\/+/, '');
+  const url = new URL(imagePath, window.location.origin + '/');
+
+  img.src = url.href;
+  poster.append(img);
+
+} catch (error) {
+  console.log('Image loading error:', movie.poster_url);
+}
     const body = element('div', undefined, 'body');
     const button = element('button', 'View details');
     button.addEventListener('click', () => showDetails(movie.movie_id));
